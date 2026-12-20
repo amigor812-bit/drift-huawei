@@ -1,6 +1,6 @@
 target/
 .gradle/
 build/
-*.apk
+# *.apk  # APK published via GitHub Releases
 android/app/src/main/jniLibs/
 local.properties
