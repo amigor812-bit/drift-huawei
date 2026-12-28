@@ -1,0 +1,97 @@
+name: Build and publish Drift Huawei v7 APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_archive:
+        description: "ZIP with Android/Rust project (must exist in repository root)"
+        required: false
+        default: "Drift-Huawei-all-in-one.zip"
+  push:
+    paths:
+      - "Drift-Huawei-all-in-one.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select and extract source archive
+        id: source
+        shell: bash
+        run: |
+          ARCHIVE="${{ github.event.inputs.source_archive }}"
+          if [ -z "$ARCHIVE" ]; then ARCHIVE="Drift-Huawei-all-in-one.zip"; fi
+          if [ ! -f "$ARCHIVE" ]; then
+            echo "::error::Source archive '$ARCHIVE' is not in the repository root."
+            exit 1
+          fi
+          rm -rf android_src
+          mkdir -p android_src
+          unzip -q "$ARCHIVE" -d android_src
+          GRADLEW="$(find android_src -type f -name gradlew -print -quit)"
+          if [ -z "$GRADLEW" ]; then echo "::error::No gradlew found in the archive."; exit 1; fi
+          PROJECT_DIR="$(dirname "$GRADLEW")"
+          echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
+          echo "Using Android project: $PROJECT_DIR"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Rust + Android target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: android_src/**/rust
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: Android SDK + NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK (release; falls back to debug)
+        working-directory: ${{ steps.source.outputs.project_dir }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon || ./gradlew assembleDebug --no-daemon
+
+      - name: Collect APK
+        run: |
+          mkdir -p out
+          APK=$(find "${{ steps.source.outputs.project_dir }}/app/build/outputs/apk" -name '*.apk' -path '*release*' | head -n 1)
+          if [ -z "$APK" ]; then APK=$(find "${{ steps.source.outputs.project_dir }}/app/build/outputs/apk" -name '*.apk' | head -n 1); fi
+          if [ -z "$APK" ]; then echo "No APK was produced"; exit 1; fi
+          cp "$APK" out/Drift-Huawei-V7.apk
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Drift-Huawei-V7-apk
+          path: out/Drift-Huawei-V7.apk
+
+      - name: Publish GitHub Release v7
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v7 out/Drift-Huawei-V7.apk \
+            --title "Drift for Huawei V7-huawei-4" \
+            --notes-file DriftWM-for-Android-main/RELEASE_NOTES.md \
+            || gh release upload v7 out/Drift-Huawei-V7.apk --clobber

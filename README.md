@@ -1,90 +1,83 @@
-# DriftWM for Android
+<div align="center">
 
-An Android port of [DriftWM](https://github.com/malbiruk/driftwm), bringing its window management experience to Android devices
+# 🌊 Drift for Huawei
 
-## About
+**Лаунчер-рабочий стол для Android 11+ с оконным менеджером в стиле Linux**
 
-DriftWM for Android is a community-developed fork of the original DriftWM project, adapted to work on Android
+Полностью офлайн • Rust-ядро • Голосовой помощник • 29 тем
 
-The goal of this project is to bring the original project's features and design to Android while maintaining its core philosophy
+[![Release](https://img.shields.io/github/v/release/amigor812-bit/drift-huawei?label=%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9%20%D1%80%D0%B5%D0%BB%D0%B8%D0%B7&color=blue)](../../releases)
+[![APK](https://img.shields.io/badge/APK-V7--huawei--4-green)](../../releases/tag/v7)
+[![Android](https://img.shields.io/badge/Android-11%2B-brightgreen?logo=android)](#установка)
+[![License](https://img.shields.io/badge/license-GPL--3.0-orange)](LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/amigor812-bit/drift-huawei/build-apk-v7.yml?label=%D1%81%D0%B1%D0%BE%D1%80%D0%BA%D0%B0)](../../actions)
 
-## Features
+### ⬇️ [СКАЧАТЬ ПОСЛЕДНИЙ APK](../../releases/latest)
 
-- Android-compatible implementation
-- Adapted from the original DriftWM project
-- Tested on multiple real Android devices
+</div>
 
-## Requirements
+---
 
-- **Minimum:** Android 11 (API 30)
-- **Recommended:** Android 16 (API 36)
-- **Target SDK:** 36
+## ✨ Возможности
 
-Android 11 and newer are supported, but Android 16 is recommended for the best experience
+| | |
+|---|---|
+| 🪟 **Оконный менеджер** | Плавающие окна, прикрепление к краям, рабочие пространства (workspace), жесты — как в настоящем tiling-WM на телефоне |
+| 🎙️ **Голосовой помощник** | Разговор без рук: таймеры, будильники, музыка, поиск, маршруты, голосовые заметки, «подбрось монетку». Работает **без Google** — офлайн-модель распознавания речи (Vosk) |
+| 🔒 **Полный офлайн** | Никакой телеметрии и интернета: всё считается на устройстве (Rust-ядро + нативные библиотеки) |
+| 🎨 **29 тем Omarchy** | Тонкая настройка карточек, доков, обоев; светлая/тёмная тема по расписанию; сохранение профилей оформления |
+| 📱 **Huawei-friendly** | Адаптировано под EMUI/HarmonyOS 11+: работает без Google Services, корректно переживает агрессивное убийство фоновых процессов |
+| 🖥️ **Waybar & Neofetch** | Статус-бар в стиле Waybar, терминальный стиль ассистента, neofetch с информацией о системе — для души |
 
-## Installation and Setup
+## 📦 Установка
 
-### Step 1: Install DriftWM and set it as the default launcher
+1. Скачайте **APK** со страницы [Releases](../../releases/latest) (файл `Drift-Huawei-V7.apk`).
+2. Откройте файл на телефоне → разрешите установку из неизвестных источников.
+3. **Назначьте Drift домашним экраном:** Настройки → Приложения по умолчанию → Домашний экран → Drift.
+4. Включите службу доступности **Drift previews**: Настройки → Специальные возможности → Доступность → Drift.
+5. Для голосового помощника при первом запуске подтвердите скачивание языковой модели (~40 МБ, разово).
 
-1. Download the latest APK from the [Releases](../../releases/latest) page
-2. Open the downloaded APK on your Android device
-3. Allow installation from this source if Android asks for permission
-4. Follow the on-screen instructions to install the application
-5. Open your phone's **Settings** and find **Default apps** (the exact name may vary by device)
-6. Open the **Home app** or **Default launcher** setting and select **Drift**
+> ⚠️ Ставьте поверх старой версии только если она собрана этим же ключом. Если система ругается на подпись — удалите старую версию (данные рабочего стола будут созданы заново).
 
-If you cannot find the setting, use the search bar in your phone's Settings and search for **Default apps** or **Home app**
+## 🆕 Что нового в V7-huawei-4
 
-### Step 2: Enable Drift Preview for thumbnails
+- **Фразы пробуждения:** защита от ложных срабатываний — строгий режим, тишина во время записи других приложений, самоотмена ошибочного wake-up.
+- **Никаких конфликтов с жестами:** настройки жестов и оверлей свайпов убраны — Drift больше не мешает системным жестам телефона.
+- **Настройки → Дополнительно:** сохранённые образы (профили), дневная/ночная тема, собственные голосовые имена приложений, статус-бар в стиле Waybar, терминальный стиль ассистента, neofetch.
+- **Голос:** профили, neofetch, кастомные имена приложений.
 
-1. Open your phone's **Settings**
-2. Find **Accessibility**
-3. Open the list of accessibility services and enable **Drift Preview**
+Полные заметки: [RELEASE_NOTES.md](DriftWM-for-Android-main/RELEASE_NOTES.md)
 
-The exact menu names may vary depending on your device
+## 🏗️ Сборка из исходников
 
-**Note:** Drift Preview is only required for thumbnails. Enable it if you want to use the thumbnail feature; it is not required for the launcher itself
+```bash
+cd DriftWM-for-Android-main/android
+./gradlew assembleRelease   # нужен Rust (target aarch64-linux-android), cargo-ndk, Android SDK 36 + NDK r28
+```
 
-## Huawei (EMUI) notes and voice assistant
+Или просто толкните workflow **«Build and publish Drift Huawei v7 APK»** во вкладке Actions — GitHub сам соберёт APK и опубликует релиз. Подробно: [BUILDING.md](BUILDING.md)
 
-- **Mic button** (top right): tap = voice command (Russian/English), long press = system actions menu
-  (recent apps, notifications, quick settings, lock, screenshot, battery/autostart, diagnostics).
-- Voice commands: "open <app>", back, home, recent apps, notifications, quick settings, flashlight,
-  louder/quieter, screenshot, lock, what time is it, Wi-Fi, Bluetooth, settings.
-- Recents/notifications/lock/screenshot go through the optional **Drift previews** accessibility service
-  (`performGlobalAction`). EMUI's own system gestures may not work with a third-party home app; this is
-  the fallback. Enable the service in Settings > Accessibility.
-- Speech recognition uses the phone's recognition service; if there is none (no Google services) the
-  system voice-input dialog is used, and if that is missing too the app says so.
-- On EMUI allow Drift to run in the background: long press the mic > "Battery / autostart (Huawei)".
-- CI: `.github/workflows/build-apk.yml` builds `app-debug.apk` (Actions > Build APK > Artifacts).
+## ❓ Частые вопросы
 
-## Download
+**Голосовой помощник не скачивает модель?**
+Скачайте модель вручную (ссылка показывается в диалоге ошибки → «Скопировать ссылку»), положите zip в папку `Download` — приложение найдёт её само. Проблема чаще всего в Wi-Fi провайдера с блокировкой S3 или в отключающем фон режиме энергосбережения Huawei (отключите оптимизацию батареи для Drift).
 
-Get the latest version from [GitHub Releases](../../releases/latest)
+**Можно ли без Google Services?**
+Да — это основная цель форка. Лаунчер, ассистент и распознавание речи работают офлайн на Huawei без GMS.
 
-## Device Testing
+**Это безопасно?**
+Весь код открыт (GPL-3.0). Приложение не требует интернет-разрешений кроме загрузки голосовой модели, которую можно сделать вручную.
 
-DriftWM for Android has been tested on multiple real Android devices. Compatibility and functionality may still vary depending on the Android version and device
+## 🙏 Благодарности
 
-## Security Notice
+- [DriftWM](https://github.com/malbiruk/driftwm) — оригинальный оконный менеджер
+- [Vosk](https://alphacephei.com/vosk/) — офлайн-распознавание речи
+- [Omarchy](https://omarchy.org) — палитры тем
 
-Drift is intended to be safe to use. However, your device's built-in security scanner or antivirus may occasionally display a warning during installation. This may be a false positive
+---
 
-Only install the APK downloaded from this project's official [GitHub Releases](../../releases/latest) page. If a security warning appears, verify that the APK came from the official release before deciding how to proceed
+<div align="center">
 
-## Original Project
+Сделано для тех, кто скучает по tiling-WM на телефоне 💙
 
-This project is based on [DriftWM](https://github.com/malbiruk/driftwm), created by its original developers
-
-All credit for the original project goes to its respective authors
-
-## Disclaimer
-
-This is an independent community fork and is not an official release of the original DriftWM project
-
-Compatibility and functionality may vary depending on the Android version and device
-
-## License
-
-Please refer to the [LICENSE](LICENSE) file for licensing terms
+</div>
