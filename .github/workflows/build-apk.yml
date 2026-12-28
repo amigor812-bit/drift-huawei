@@ -6,10 +6,10 @@ on:
       source_archive:
         description: "ZIP with Android/Rust project (must exist in repository root)"
         required: false
-        default: "Drift-Huawei-all-in-one(1).zip"
+        default: "Drift-Huawei-all-in-one.zip"
   push:
     paths:
-      - "Drift-Huawei-all-in-one(1).zip"
+      - "Drift-Huawei-all-in-one.zip"
 
 permissions:
   contents: write
@@ -29,7 +29,7 @@ jobs:
         run: |
           ARCHIVE="${{ github.event.inputs.source_archive }}"
           if [ -z "$ARCHIVE" ]; then
-            ARCHIVE="Drift-Huawei-all-in-one(1).zip"
+            ARCHIVE="Drift-Huawei-all-in-one.zip"
           fi
           if [ ! -f "$ARCHIVE" ]; then
             echo "::error::Source archive '$ARCHIVE' is not in the repository root. Upload the latest ZIP and run this workflow again."
